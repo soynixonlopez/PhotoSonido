@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foto Sonido | Tecnología con estilo</title>
+  <meta name="description" content="Foto Sonido — Tecnología y electrodomésticos con una experiencia de compra elegante.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#0a0a0a',
+            surface: '#141414',
+            border: '#262626',
+            muted: '#a3a3a3',
+            gold: '#c9a227',
+            'gold-light': '#e5d4a1',
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            body: ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          accentColor: {
+            gold: '#c9a227',
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-body text-stone-100 bg-dark antialiased">
+
+  <!-- ========== HEADER minimal ========== -->
+  <header class="site-header fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-dark/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 md:h-20">
+      <a href="#inicio" class="logo text-xl md:text-2xl font-display font-semibold tracking-wide">
+        <span class="text-stone-100">Foto</span><span class="text-gold"> Sonido</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide uppercase" aria-label="Principal">
+        <a href="#inicio" class="nav-link text-stone-400 hover:text-gold transition-colors duration-200">Inicio</a>
+        <a href="#productos" class="nav-link text-stone-400 hover:text-gold transition-colors duration-200">Productos</a>
+        <a href="#ofertas" class="nav-link text-stone-400 hover:text-gold transition-colors duration-200">Ofertas</a>
+        <a href="#contacto" class="nav-link text-stone-400 hover:text-gold transition-colors duration-200">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <form class="search-wrap relative hidden sm:block" id="searchForm" role="search">
+          <label class="sr-only" for="searchInput">Buscar</label>
+          <input type="search" id="searchInput" placeholder="Buscar…" class="search-input w-40 md:w-52 bg-surface border border-border rounded-full py-2 pl-4 pr-10 text-stone-200 placeholder-stone-500 text-sm focus:outline-none focus:border-gold/50 transition-colors">
+          <button type="submit" class="search-btn absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-stone-500 hover:text-gold transition-colors" aria-label="Buscar">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </button>
+        </form>
+        <button type="button" id="cartToggle" class="relative p-2 text-stone-400 hover:text-gold transition-colors" aria-label="Carrito">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span id="cartCount" class="cart-badge absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-gold text-dark text-[10px] font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO una sola pieza ========== -->
+    <section id="inicio" class="hero-full min-h-screen flex items-center justify-center relative pt-20">
+      <div class="hero-bg absolute inset-0"></div>
+      <div class="hero-overlay absolute inset-0 bg-dark/60"></div>
+      <div class="relative z-10 text-center px-4 max-w-3xl mx-auto">
+        <p class="text-gold text-sm tracking-[0.3em] uppercase mb-4">Tecnología que inspira</p>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight text-stone-100 mb-6">
+          Diseño. Calidad.<br>Experiencia.
+        </h1>
+        <p class="text-stone-400 text-lg md:text-xl font-body font-light mb-10 max-w-xl mx-auto">
+          Descubre televisores, audio, electrodomésticos y más. Curados para tu hogar.
+        </p>
+        <a href="#productos" class="inline-block border border-gold text-gold px-8 py-3 text-sm tracking-widest uppercase hover:bg-gold hover:text-dark transition-all duration-300">
+          Ver colección
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== CATEGORÍAS strip horizontal ========== -->
+    <section class="py-20 md:py-28 border-t border-border" aria-labelledby="categorias-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <p id="categorias-title" class="text-gold text-xs tracking-[0.25em] uppercase mb-8 text-center">Explorar</p>
+        <div class="categories-strip flex gap-4 overflow-x-auto pb-4 scrollbar-hide justify-center flex-wrap">
+          <a href="#productos" class="category-pill flex-shrink-0 w-[140px] md:w-[180px] group">
+            <div class="aspect-[4/5] rounded-sm overflow-hidden bg-surface border border-border mb-3">
+              <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=500&fit=crop" alt="Televisores" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <span class="text-stone-400 text-sm group-hover:text-gold transition-colors">Televisores</span>
+          </a>
+          <a href="#productos" class="category-pill flex-shrink-0 w-[140px] md:w-[180px] group">
+            <div class="aspect-[4/5] rounded-sm overflow-hidden bg-surface border border-border mb-3">
+              <img src="https://images.unsplash.com/photo-1545127398-14699f92334b?w=400&h=500&fit=crop" alt="Audio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <span class="text-stone-400 text-sm group-hover:text-gold transition-colors">Audio</span>
+          </a>
+          <a href="#productos" class="category-pill flex-shrink-0 w-[140px] md:w-[180px] group">
+            <div class="aspect-[4/5] rounded-sm overflow-hidden bg-surface border border-border mb-3">
+              <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc4?w=400&h=500&fit=crop" alt="Electrodomésticos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <span class="text-stone-400 text-sm group-hover:text-gold transition-colors">Electrodomésticos</span>
+          </a>
+          <a href="#productos" class="category-pill flex-shrink-0 w-[140px] md:w-[180px] group">
+            <div class="aspect-[4/5] rounded-sm overflow-hidden bg-surface border border-border mb-3">
+              <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=500&fit=crop" alt="Celulares" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <span class="text-stone-400 text-sm group-hover:text-gold transition-colors">Celulares</span>
+          </a>
+          <a href="#productos" class="category-pill flex-shrink-0 w-[140px] md:w-[180px] group">
+            <div class="aspect-[4/5] rounded-sm overflow-hidden bg-surface border border-border mb-3">
+              <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=500&fit=crop" alt="Gaming" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <span class="text-stone-400 text-sm group-hover:text-gold transition-colors">Gaming</span>
+          </a>
+          <a href="#productos" class="category-pill flex-shrink-0 w-[140px] md:w-[180px] group">
+            <div class="aspect-[4/5] rounded-sm overflow-hidden bg-surface border border-border mb-3">
+              <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=500&fit=crop" alt="Accesorios" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <span class="text-stone-400 text-sm group-hover:text-gold transition-colors">Accesorios</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PRODUCTOS + filtros ========== -->
+    <section id="productos" class="py-20 md:py-28 border-t border-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row gap-12 lg:gap-16">
+          <aside class="filters-sidebar lg:w-56 flex-shrink-0" aria-label="Filtros">
+            <div class="sticky top-28 space-y-8">
+              <p class="text-gold text-xs tracking-[0.2em] uppercase">Filtros</p>
+              <div>
+                <label class="block text-stone-500 text-xs uppercase tracking-wider mb-2">Precio</label>
+                <input type="range" min="0" max="5000" value="5000" class="range-input w-full h-px bg-border">
+                <div class="flex justify-between text-stone-500 text-xs mt-1">
+                  <span>$0</span>
+                  <span id="priceRangeValue">$5,000</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-stone-500 text-xs uppercase tracking-wider mb-3">Marca</label>
+                <ul class="space-y-2">
+                  <li><label class="flex items-center gap-2 cursor-pointer text-stone-400 hover:text-stone-200 text-sm"><input type="checkbox" class="rounded border-border bg-surface text-gold focus:ring-gold/30"> Samsung</label></li>
+                  <li><label class="flex items-center gap-2 cursor-pointer text-stone-400 hover:text-stone-200 text-sm"><input type="checkbox" class="rounded border-border bg-surface text-gold focus:ring-gold/30"> LG</label></li>
+                  <li><label class="flex items-center gap-2 cursor-pointer text-stone-400 hover:text-stone-200 text-sm"><input type="checkbox" class="rounded border-border bg-surface text-gold focus:ring-gold/30"> Sony</label></li>
+                  <li><label class="flex items-center gap-2 cursor-pointer text-stone-400 hover:text-stone-200 text-sm"><input type="checkbox" class="rounded border-border bg-surface text-gold focus:ring-gold/30"> Apple</label></li>
+                </ul>
+              </div>
+              <div>
+                <label class="block text-stone-500 text-xs uppercase tracking-wider mb-3">Categoría</label>
+                <ul class="space-y-2">
+                  <li><label class="flex items-center gap-2 cursor-pointer text-stone-400 hover:text-stone-200 text-sm"><input type="radio" name="cat" class="border-border text-gold focus:ring-gold/30" checked> Todas</label></li>
+                  <li><label class="flex items-center gap-2 cursor-pointer text-stone-400 hover:text-stone-200 text-sm"><input type="radio" name="cat" class="border-border text-gold focus:ring-gold/30"> TV</label></li>
+                  <li><label class="flex items-center gap-2 cursor-pointer text-stone-400 hover:text-stone-200 text-sm"><input type="radio" name="cat" class="border-border text-gold focus:ring-gold/30"> Audio</label></li>
+                  <li><label class="flex items-center gap-2 cursor-pointer text-stone-400 hover:text-stone-200 text-sm"><input type="radio" name="cat" class="border-border text-gold focus:ring-gold/30"> Celulares</label></li>
+                  <li><label class="flex items-center gap-2 cursor-pointer text-stone-400 hover:text-stone-200 text-sm"><input type="radio" name="cat" class="border-border text-gold focus:ring-gold/30"> Gaming</label></li>
+                </ul>
+              </div>
+              <button type="button" class="text-stone-500 text-xs uppercase tracking-wider hover:text-gold transition-colors">Limpiar</button>
+            </div>
+          </aside>
+
+          <div class="flex-1">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+              <h2 class="font-display text-3xl md:text-4xl font-semibold text-stone-100">Productos</h2>
+              <select class="bg-surface border border-border text-stone-400 text-sm py-2 pl-3 pr-8 rounded-sm focus:outline-none focus:border-gold/50">
+                <option>Recientes</option>
+                <option>Precio: menor a mayor</option>
+                <option>Precio: mayor a menor</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 gap-8 md:gap-10" id="productGrid">
+              <!-- Productos por JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROMO banner único ========== -->
+    <section id="ofertas" class="promo-banner border-t border-border relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/95 to-dark/80 z-10"></div>
+      <img src="https://images.unsplash.com/photo-1545127398-14699f92334b?w=1600&h=600&fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40">
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 py-24 md:py-32 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div>
+          <p class="text-gold text-xs tracking-[0.3em] uppercase mb-2">Oferta especial</p>
+          <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-stone-100 mb-3">Audio de otro nivel</h2>
+          <p class="text-stone-400 max-w-md">Auriculares y soundbars seleccionados con envío gratis.</p>
+        </div>
+        <a href="#productos" class="border border-gold text-gold px-8 py-3 text-sm tracking-widest uppercase hover:bg-gold hover:text-dark transition-all duration-300 flex-shrink-0">
+          Ver ofertas
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== TESTIMONIOS editorial ========== -->
+    <section class="py-20 md:py-28 border-t border-border" aria-labelledby="testimonios-title">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <p id="testimonios-title" class="text-gold text-xs tracking-[0.25em] uppercase mb-10">Clientes</p>
+        <blockquote class="font-display text-2xl md:text-3xl lg:text-4xl font-normal italic text-stone-300 leading-relaxed mb-10">
+          "La atención y el producto superaron lo que esperaba. Foto Sonido se siente como una tienda de otra categoría."
+        </blockquote>
+        <footer class="text-stone-500 text-sm">
+          <strong class="text-stone-300">Carlos M.</strong> — Panamá
+        </footer>
+        <div class="flex justify-center gap-6 mt-12">
+          <article class="text-left max-w-xs">
+            <div class="flex gap-1 text-gold/80 mb-2">★★★★★</div>
+            <p class="text-stone-500 text-sm mb-3">"Envío impecable y precios justos."</p>
+            <p class="text-stone-600 text-xs">María L.</p>
+          </article>
+          <article class="text-left max-w-xs">
+            <div class="flex gap-1 text-gold/80 mb-2">★★★★★</div>
+            <p class="text-stone-500 text-sm mb-3">"Soporte rápido y producto tal cual."</p>
+            <p class="text-stone-600 text-xs">Roberto G.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER minimal ========== -->
+    <footer id="contacto" class="border-t border-border py-16 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-10">
+          <div>
+            <a href="#inicio" class="font-display text-xl text-stone-100"><span class="text-gold">Foto Sonido</span></a>
+            <p class="text-stone-500 text-sm mt-3 max-w-xs">Tecnología y electrodomésticos con una experiencia de compra pensada para ti.</p>
+          </div>
+          <div class="flex flex-wrap gap-8 text-sm">
+            <a href="#inicio" class="text-stone-500 hover:text-gold transition-colors">Inicio</a>
+            <a href="#productos" class="text-stone-500 hover:text-gold transition-colors">Productos</a>
+            <a href="#ofertas" class="text-stone-500 hover:text-gold transition-colors">Ofertas</a>
+            <a href="#" class="text-stone-500 hover:text-gold transition-colors">Contacto</a>
+            <a href="#" class="text-stone-500 hover:text-gold transition-colors">Privacidad</a>
+          </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <form class="flex gap-2 max-w-sm" id="newsletterForm">
+            <label class="sr-only" for="newsletter-email">Email</label>
+            <input type="email" id="newsletter-email" placeholder="Tu correo" class="flex-1 bg-surface border border-border rounded-sm px-4 py-2.5 text-stone-200 placeholder-stone-600 text-sm focus:outline-none focus:border-gold/50">
+            <button type="submit" class="px-4 py-2.5 bg-gold text-dark text-sm font-medium hover:bg-gold-light transition-colors rounded-sm">Suscribir</button>
+          </form>
+          <div class="flex gap-6 text-stone-500 text-xs">
+            <span>Visa</span>
+            <span>Mastercard</span>
+            <span>PayPal</span>
+          </div>
+        </div>
+        <p class="mt-8 text-stone-600 text-xs">© 2025 Foto Sonido</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========== CARRITO sidebar ========== -->
+  <div id="cartOverlay" class="cart-overlay fixed inset-0 bg-black/70 z-40"></div>
+  <aside id="cartSidebar" class="cart-sidebar fixed top-0 right-0 w-full max-w-md h-full bg-surface border-l border-border z-50 flex flex-col shadow-2xl">
+    <div class="flex items-center justify-between p-6 border-b border-border">
+      <h3 class="font-display text-xl text-stone-100">Carrito</h3>
+      <button type="button" id="cartClose" class="p-2 text-stone-500 hover:text-gold transition-colors" aria-label="Cerrar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6" id="cartItems">
+      <p class="text-stone-500 text-sm text-center py-12" id="cartEmpty">Tu carrito está vacío</p>
+    </div>
+    <div class="p-6 border-t border-border hidden" id="cartFooter">
+      <div class="flex justify-between text-stone-100 font-medium mb-4">
+        <span>Subtotal</span>
+        <span id="cartSubtotal" class="text-gold">$0.00</span>
+      </div>
+      <button type="button" class="w-full py-3 bg-gold text-dark font-medium hover:bg-gold-light transition-colors">Proceder al pago</button>
+    </div>
+  </aside>
+
+  <script src="main.js"></script>
+</body>
+</html>
